@@ -27,6 +27,9 @@ import net.matsudamper.folderviewer.common.StorageId
  * 操作ごとにセッションを張るとサーバのセッション上限に達して
  * STATUS_REQUEST_NOT_ACCEPTED になるため、セッション・共有は閉じずに共有する。
  * セッションが壊れたと判断できるエラーでは接続を破棄して張り直す。
+ *
+ * smbj 0.15.0 のディレクトリリースキャッシュは接続単位で、共有名を含まない共有内の相対パスをキーにする不具合がある。
+ * 1つの接続で複数の共有を開くと別の共有の一覧が返るため、ディレクトリリースは無効にしている。
  */
 internal class SmbSessionProvider private constructor(
     private val key: Key,
@@ -40,6 +43,7 @@ internal class SmbSessionProvider private constructor(
             .withReadBufferSize(1024 * 1024)
             .withWriteBufferSize(1024 * 1024)
             .withMultiProtocolNegotiate(true)
+            .withDirectoryLeasingEnabled(false)
             .build(),
     )
     private val sessionMutex = Mutex()
