@@ -40,6 +40,7 @@ internal class SmbSessionProvider private constructor(
             .withReadBufferSize(1024 * 1024)
             .withWriteBufferSize(1024 * 1024)
             .withMultiProtocolNegotiate(true)
+            .withDirectoryLeasingEnabled(false)
             .build(),
     )
     private val sessionMutex = Mutex()
