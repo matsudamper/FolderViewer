@@ -41,6 +41,7 @@ import net.matsudamper.folderviewer.repository.FileRepository
 import net.matsudamper.folderviewer.repository.OperationRepository
 import net.matsudamper.folderviewer.repository.PasteJobRepository
 import net.matsudamper.folderviewer.repository.PreferencesRepository
+import net.matsudamper.folderviewer.repository.SearchableFileRepository
 import net.matsudamper.folderviewer.repository.SelectionModeRepository
 import net.matsudamper.folderviewer.repository.StorageConfiguration
 import net.matsudamper.folderviewer.repository.StorageRepository
@@ -220,6 +221,17 @@ class FileBrowserViewModel @AssistedInject constructor(
         override fun onBack() {
             viewModelScope.launch {
                 viewModelEventChannel.send(ViewModelEvent.PopBackStack)
+            }
+        }
+
+        override fun onSearchClick() {
+            viewModelScope.launch {
+                viewModelEventChannel.send(
+                    ViewModelEvent.NavigateToFileSearch(
+                        id = fileObjectId,
+                        displayPath = displayName,
+                    ),
+                )
             }
         }
 
@@ -717,6 +729,7 @@ class FileBrowserViewModel @AssistedInject constructor(
 
         FileBrowserUiState(
             callbacks = callbacks,
+            visibleSearchButton = viewModelState.searchSupported,
             isRefreshing = viewModelState.isRefreshing,
             title = arg.displayPath ?: viewModelState.storageName ?: "null",
             isFavorite = viewModelState.favoriteId != null,
@@ -748,6 +761,10 @@ class FileBrowserViewModel @AssistedInject constructor(
         viewModelScope.launch {
             val rootWritable = storageRepository.isRootWritable(fileObjectId)
             viewModelStateFlow.update { it.copy(rootWritable = rootWritable) }
+        }
+        viewModelScope.launch {
+            val searchSupported = storageRepository.getFileRepository(fileObjectId.storageId) is SearchableFileRepository
+            viewModelStateFlow.update { it.copy(searchSupported = searchSupported) }
         }
         viewModelScope.launch {
             loadSortConfig()
@@ -906,6 +923,11 @@ class FileBrowserViewModel @AssistedInject constructor(
         data class NavigateToFolderBrowser(
             val id: FileObjectId,
             val displayPath: String?,
+        ) : ViewModelEvent
+
+        data class NavigateToFileSearch(
+            val id: FileObjectId,
+            val displayPath: String,
         ) : ViewModelEvent
 
         data object LaunchFilePicker : ViewModelEvent
@@ -1309,6 +1331,7 @@ class FileBrowserViewModel @AssistedInject constructor(
         val hasError: Boolean = false,
         val selectedState: SelectionState = SelectionState.NonSelected,
         val rootWritable: Boolean = false,
+        val searchSupported: Boolean = false,
         val localFolderPath: String? = null,
         val lastOpenedFileKey: String? = null,
         val extractDialog: ExtractDialogState? = null,

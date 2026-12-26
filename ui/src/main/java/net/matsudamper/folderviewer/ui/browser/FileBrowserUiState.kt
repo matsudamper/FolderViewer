@@ -5,6 +5,7 @@ import androidx.compose.runtime.Immutable
 import net.matsudamper.folderviewer.coil.FileImageSource
 
 data class FileBrowserUiState(
+    val visibleSearchButton: Boolean,
     val visibleFolderBrowserButton: Boolean,
     val visibleOpenFolderWithExternalAppButton: Boolean,
     val visibleFavoriteButton: Boolean,
@@ -83,6 +84,7 @@ data class FileBrowserUiState(
     interface Callbacks {
         fun onRefresh()
         fun onBack()
+        fun onSearchClick()
         fun onSortConfigChanged(config: FileSortConfig)
         fun onDisplayModeChanged(config: UiDisplayConfig)
         fun onFolderBrowserClick()

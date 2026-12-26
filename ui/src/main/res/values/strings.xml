@@ -127,6 +127,12 @@
     <string name="operation_file_destination_format">先: %1$s</string>
     <string name="operation_detail_retry">続きから再開</string>
     <string name="delete_state_running">削除中</string>
+    <string name="search">検索</string>
+    <string name="file_search_query_placeholder">ファイル名・フォルダ名で検索</string>
+    <string name="file_search_clear_query">入力をクリア</string>
+    <string name="file_search_guide">「%1$s」以下のファイルとフォルダを検索します</string>
+    <string name="file_search_not_found">見つかりませんでした</string>
+    <string name="file_search_error">検索に失敗しました</string>
     <string name="open_folder_with_external_app">外部アプリで開く</string>
     <string name="external_picker_title">FolderViewer</string>
     <string name="external_picker_selected_list_title">選択済みファイル</string>

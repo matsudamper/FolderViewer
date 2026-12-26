@@ -88,6 +88,7 @@ import net.matsudamper.folderviewer.common.FileObjectId
 import net.matsudamper.folderviewer.navigation.DeleteDetail
 import net.matsudamper.folderviewer.navigation.ExtractDetail
 import net.matsudamper.folderviewer.navigation.FileBrowser
+import net.matsudamper.folderviewer.navigation.FileSearch
 import net.matsudamper.folderviewer.navigation.FolderBrowser
 import net.matsudamper.folderviewer.navigation.Home
 import net.matsudamper.folderviewer.navigation.ImageViewer
@@ -111,6 +112,7 @@ import net.matsudamper.folderviewer.ui.browser.ImageViewerScreen
 import net.matsudamper.folderviewer.ui.folder.FolderBrowserScreen
 import net.matsudamper.folderviewer.ui.home.HomeScreen
 import net.matsudamper.folderviewer.ui.permission.PermissionRequestScreen
+import net.matsudamper.folderviewer.ui.search.FileSearchScreen
 import net.matsudamper.folderviewer.ui.settings.SettingsScreen
 import net.matsudamper.folderviewer.ui.storage.SharePointAddScreen
 import net.matsudamper.folderviewer.ui.storage.SmbAddScreen
@@ -128,6 +130,7 @@ import net.matsudamper.folderviewer.viewmodel.browser.ImageViewerViewModel
 import net.matsudamper.folderviewer.viewmodel.folder.FolderBrowserViewModel
 import net.matsudamper.folderviewer.viewmodel.home.HomeViewModel
 import net.matsudamper.folderviewer.viewmodel.permission.PermissionRequestViewModel
+import net.matsudamper.folderviewer.viewmodel.search.FileSearchViewModel
 import net.matsudamper.folderviewer.viewmodel.settings.SettingsViewModel
 import net.matsudamper.folderviewer.viewmodel.storage.SharePointAddViewModel
 import net.matsudamper.folderviewer.viewmodel.storage.SmbAddViewModel
@@ -526,6 +529,7 @@ internal fun entryProvider(navigator: Navigator): (NavKey) -> NavEntry<NavKey> {
         sharePointAddEntry(navigator)
         fileBrowserEntry(navigator)
         folderBrowserEntry(navigator)
+        fileSearchEntry(navigator)
         imageViewerEntry(navigator)
         uploadProgressEntry(navigator)
         uploadDetailEntry(navigator)
@@ -785,6 +789,10 @@ private fun FileBrowserEventHandler(
                             fileId = event.id,
                         ),
                     )
+                }
+
+                is FileBrowserViewModel.ViewModelEvent.NavigateToFileSearch -> {
+                    navigator.navigate(FileSearch(displayPath = event.displayPath, fileId = event.id))
                 }
 
                 is FileBrowserViewModel.ViewModelEvent.LaunchFilePicker -> filePickerLauncher.launch("*/*")
@@ -1131,6 +1139,50 @@ private fun EntryProviderScope<NavKey>.folderBrowserEntry(navigator: Navigator) 
 
         FolderBrowserScreen(
             uiState = uiStateValue,
+            uiEvent = viewModel.uiEvent,
+        )
+    }
+}
+
+private fun EntryProviderScope<NavKey>.fileSearchEntry(navigator: Navigator) {
+    entry<FileSearch> { key ->
+        val viewModel: FileSearchViewModel = hiltViewModel<FileSearchViewModel, FileSearchViewModel.Companion.Factory>(
+            creationCallback = { factory: FileSearchViewModel.Companion.Factory ->
+                factory.create(arguments = key)
+            },
+        )
+        val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+        val context = LocalContext.current
+
+        LaunchedEffect(viewModel.viewModelEventFlow) {
+            viewModel.viewModelEventFlow.collect { event ->
+                when (event) {
+                    is FileSearchViewModel.ViewModelEvent.PopBackStack -> {
+                        navigator.goBack()
+                    }
+
+                    is FileSearchViewModel.ViewModelEvent.NavigateToFileBrowser -> {
+                        navigator.navigate(FileBrowser(displayPath = event.displayPath, fileId = event.fileId))
+                    }
+
+                    is FileSearchViewModel.ViewModelEvent.NavigateToImageViewer -> {
+                        navigator.navigate(ImageViewer(fileId = event.fileId, images = event.images))
+                    }
+
+                    is FileSearchViewModel.ViewModelEvent.OpenWithExternalPlayer -> {
+                        openWithExternalApp(
+                            context = context,
+                            viewSourceUri = event.viewSourceUri,
+                            fileName = event.fileName,
+                            mimeType = event.mimeType,
+                        )
+                    }
+                }
+            }
+        }
+
+        FileSearchScreen(
+            uiState = uiState,
             uiEvent = viewModel.uiEvent,
         )
     }
