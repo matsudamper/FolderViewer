@@ -80,6 +80,8 @@ internal fun FileBrowserScreenContent(
                     isFavorite = uiState.isFavorite,
                     visibleFavoriteButton = uiState.visibleFavoriteButton,
                     onBack = callbacks::onBack,
+                    visibleSearchButton = uiState.visibleSearchButton,
+                    onSearchClick = callbacks::onSearchClick,
                     sortConfig = uiState.sortConfig,
                     onSortConfigChange = callbacks::onSortConfigChanged,
                     displayConfig = uiState.displayConfig,
@@ -299,6 +301,7 @@ internal fun FileBrowserScreenContent(
 private fun Preview() {
     FileBrowserScreenContent(
         uiState = FileBrowserUiState(
+            visibleSearchButton = true,
             visibleFolderBrowserButton = true,
             visibleOpenFolderWithExternalAppButton = false,
             visibleFavoriteButton = true,
@@ -324,6 +327,7 @@ private fun Preview() {
             callbacks = object : FileBrowserUiState.Callbacks {
                 override fun onRefresh() = Unit
                 override fun onBack() = Unit
+                override fun onSearchClick() = Unit
                 override fun onSortConfigChanged(config: FileBrowserUiState.FileSortConfig) = Unit
                 override fun onDisplayModeChanged(config: UiDisplayConfig) = Unit
                 override fun onFolderBrowserClick() = Unit

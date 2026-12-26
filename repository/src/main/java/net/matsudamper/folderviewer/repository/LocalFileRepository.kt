@@ -10,9 +10,15 @@ import java.io.File
 import java.io.FileInputStream
 import java.io.InputStream
 import java.io.RandomAccessFile
+import java.nio.file.Files
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.FlowCollector
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import net.matsudamper.folderviewer.common.FileObjectId
@@ -20,7 +26,7 @@ import net.matsudamper.folderviewer.common.FileObjectId
 internal class LocalFileRepository(
     private val config: StorageConfiguration.Local,
     private val context: Context,
-) : RandomAccessFileRepository {
+) : RandomAccessFileRepository, SearchableFileRepository {
     override suspend fun getFiles(id: FileObjectId): List<FileItem> = withContext(Dispatchers.IO) {
         val path = when (id) {
             is FileObjectId.Root -> ""
@@ -39,14 +45,7 @@ internal class LocalFileRepository(
                 "$path/${file.name}"
             }
 
-            FileItem(
-                displayPath = file.name,
-                id = FileObjectId.Item(storageId = config.id, id = relativePath),
-                isDirectory = file.isDirectory,
-                size = if (file.isDirectory) 0 else file.length(),
-                lastModified = file.lastModified(),
-                cacheKey = "${file.lastModified()}:${file.length()}",
-            )
+            createFileItem(file = file, id = FileObjectId.Item(storageId = config.id, id = relativePath))
         }?.sortedWith(
             compareBy<FileItem> { !it.isDirectory }
                 .thenBy { it.displayPath.lowercase() },
@@ -70,14 +69,7 @@ internal class LocalFileRepository(
     override suspend fun getFileInfo(fileId: FileObjectId.Item): FileItem = withContext(Dispatchers.IO) {
         val file = buildAbsoluteFile(fileId.id)
         require(file.exists() && file.canRead()) { "File not found or cannot read: ${fileId.id}" }
-        FileItem(
-            id = fileId,
-            displayPath = file.name,
-            isDirectory = file.isDirectory,
-            size = if (file.isDirectory) 0 else file.length(),
-            lastModified = file.lastModified(),
-            cacheKey = "${file.lastModified()}:${file.length()}",
-        )
+        createFileItem(file = file, id = fileId)
     }
 
     override suspend fun deleteFile(fileId: FileObjectId.Item): Unit = withContext(Dispatchers.IO) {
@@ -148,6 +140,17 @@ internal class LocalFileRepository(
 
     private fun notifyMediaScanner(paths: List<String>) {
         MediaScannerConnection.scanFile(context, paths.toTypedArray(), null, null)
+    }
+
+    private fun createFileItem(file: File, id: FileObjectId.Item): FileItem {
+        return FileItem(
+            id = id,
+            displayPath = file.name,
+            isDirectory = file.isDirectory,
+            size = if (file.isDirectory) 0 else file.length(),
+            lastModified = file.lastModified(),
+            cacheKey = "${file.lastModified()}:${file.length()}",
+        )
     }
 
     private fun buildAbsoluteFile(path: String): File {
@@ -302,6 +305,43 @@ internal class LocalFileRepository(
             )
         }
     }
+
+    override fun searchByName(id: FileObjectId, query: String): Flow<List<FoundFile>> = flow {
+        val storageRoot = buildAbsoluteFile("")
+        val searchRoot = when (id) {
+            is FileObjectId.Root -> storageRoot
+            is FileObjectId.Item -> buildAbsoluteFile(id.id)
+        }
+        val unvisitedDirectories = ArrayDeque(listOf(searchRoot))
+        while (unvisitedDirectories.isNotEmpty()) {
+            currentCoroutineContext().ensureActive()
+            val directory = unvisitedDirectories.removeFirst()
+            val children = directory.listFiles().orEmpty().sortedBy { it.name.lowercase() }
+
+            val foundFiles = children
+                .filter { it.name.contains(query, ignoreCase = true) }
+                .map { file ->
+                    FoundFile(
+                        file = createFileItem(
+                            file = file,
+                            id = FileObjectId.Item(
+                                storageId = config.id,
+                                id = file.toRelativeString(storageRoot).replace(File.separator, "/"),
+                            ),
+                        ),
+                        parentPathFromSearchRoot = directory.toRelativeString(searchRoot).replace(File.separator, "/"),
+                    )
+                }
+                .sortedBy { !it.file.isDirectory }
+            if (foundFiles.isNotEmpty()) {
+                emit(foundFiles)
+            }
+
+            unvisitedDirectories.addAll(
+                children.filter { it.isDirectory && !Files.isSymbolicLink(it.toPath()) },
+            )
+        }
+    }.flowOn(Dispatchers.IO)
 
     private class RandomAccessSourceImpl(
         private val randomAccessFile: RandomAccessFile,

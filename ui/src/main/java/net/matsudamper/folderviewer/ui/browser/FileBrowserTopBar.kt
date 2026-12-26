@@ -38,6 +38,8 @@ internal fun FileBrowserTopBar(
     isFavorite: Boolean,
     visibleFavoriteButton: Boolean,
     onBack: () -> Unit,
+    visibleSearchButton: Boolean,
+    onSearchClick: () -> Unit,
     sortConfig: FileBrowserUiState.FileSortConfig,
     onSortConfigChange: (FileBrowserUiState.FileSortConfig) -> Unit,
     displayConfig: UiDisplayConfig,
@@ -77,6 +79,14 @@ internal fun FileBrowserTopBar(
             var showMoreMenu by remember { mutableStateOf(false) }
             var showDisplayMenu by remember { mutableStateOf(false) }
             var showSortMenu by remember { mutableStateOf(false) }
+            if (visibleSearchButton) {
+                IconButton(onClick = onSearchClick) {
+                    Icon(
+                        painter = painterResource(id = R.drawable.ic_search),
+                        contentDescription = stringResource(R.string.search),
+                    )
+                }
+            }
             IconButton(onClick = {
                 showDisplayMenu = false
                 showSortMenu = false
@@ -370,6 +380,8 @@ private fun FileBrowserTopBarPreview() {
         isFavorite = true,
         visibleFavoriteButton = true,
         onBack = {},
+        visibleSearchButton = true,
+        onSearchClick = {},
         sortConfig = FileBrowserUiState.FileSortConfig(
             key = FileBrowserUiState.FileSortKey.Name,
             isAscending = true,

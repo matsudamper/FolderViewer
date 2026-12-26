@@ -30,6 +30,9 @@ data class FileBrowser(val displayPath: String?, val fileId: FileObjectId) : Nav
 data class FolderBrowser(val displayPath: String?, val fileId: FileObjectId) : NavKey
 
 @Serializable
+data class FileSearch(val displayPath: String, val fileId: FileObjectId) : NavKey
+
+@Serializable
 data class ImageViewer(val fileId: FileObjectId.Item, val images: List<ImageViewerImage>) : NavKey
 
 @Serializable
