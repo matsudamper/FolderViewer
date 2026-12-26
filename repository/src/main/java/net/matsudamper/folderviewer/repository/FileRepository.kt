@@ -108,10 +108,7 @@ data class FileItem(
     val cacheKey: String,
 )
 
-/**
- * @property parentPath 検索の起点から見た親フォルダの相対パス。起点の直下にある場合は空文字
- */
 data class FoundFile(
     val file: FileItem,
-    val parentPath: String,
+    val parentPathFromSearchRoot: String,
 )

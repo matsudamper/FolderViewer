@@ -36,7 +36,7 @@ internal class LocalFileRepositorySearchTest {
                 "docs/reports" to "docs",
                 "docs/my_REPORT.pdf" to "docs",
             ),
-            found.map { it.file.id.id to it.parentPath },
+            found.map { it.file.id.id to it.parentPathFromSearchRoot },
         )
         assertEquals(listOf(false, true, false), found.map { it.file.isDirectory })
     }
@@ -54,7 +54,7 @@ internal class LocalFileRepositorySearchTest {
                 "docs/note.txt" to "",
                 "docs/inner/note.txt" to "inner",
             ),
-            found.map { it.file.id.id to it.parentPath },
+            found.map { it.file.id.id to it.parentPathFromSearchRoot },
         )
     }
 

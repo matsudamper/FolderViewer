@@ -119,10 +119,10 @@ class FileSearchViewModel @AssistedInject constructor(
 
     private fun createSearchResult(foundFile: FoundFile): SearchResult {
         val fileItem = foundFile.file
-        val parentDisplayPath = if (foundFile.parentPath.isEmpty()) {
+        val parentDisplayPath = if (foundFile.parentPathFromSearchRoot.isEmpty()) {
             arg.displayPath
         } else {
-            "${arg.displayPath}/${foundFile.parentPath}"
+            "${arg.displayPath}/${foundFile.parentPathFromSearchRoot}"
         }
         return SearchResult(
             fileItem = fileItem,

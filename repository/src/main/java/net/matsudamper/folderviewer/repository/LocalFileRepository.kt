@@ -329,7 +329,7 @@ internal class LocalFileRepository(
                                 id = file.toRelativeString(storageRoot).replace(File.separator, "/"),
                             ),
                         ),
-                        parentPath = directory.toRelativeString(searchRoot).replace(File.separator, "/"),
+                        parentPathFromSearchRoot = directory.toRelativeString(searchRoot).replace(File.separator, "/"),
                     )
                 }
                 .sortedBy { !it.file.isDirectory }
