@@ -980,7 +980,7 @@ class FileBrowserViewModel @AssistedInject constructor(
             }
 
             val files = clipboardState.items.flatMap { fileItem ->
-                collectPasteFiles(sourceRepo, fileItem, "")
+                OperationFileCollector.collectPasteFiles(sourceRepo, fileItem, "")
             }
 
             val jobId = pasteJobRepository.createJob(
@@ -1025,7 +1025,7 @@ class FileBrowserViewModel @AssistedInject constructor(
     private suspend fun handleDelete(items: List<FileItem>) {
         runCatching {
             val repository = getRepository()
-            val files = items.flatMap { collectDeleteFiles(repository, it, "") }
+            val files = items.flatMap { OperationFileCollector.collectDeleteFiles(repository, it, "") }
             val jobName = "${items.size}件を削除"
             val operationId = deleteJobRepository.createJob(name = jobName, files = files)
 
@@ -1071,68 +1071,6 @@ class FileBrowserViewModel @AssistedInject constructor(
                 fetchFilesInternal()
             },
         )
-    }
-
-    private suspend fun collectDeleteFiles(
-        repo: FileRepository,
-        item: FileItem,
-        parentRelativePath: String,
-    ): List<DeleteJobRepository.NewDeleteFile> {
-        return if (item.isDirectory) {
-            val children = repo.getFiles(item.id)
-            val dirPath = if (parentRelativePath.isEmpty()) item.displayPath else "$parentRelativePath/${item.displayPath}"
-            val childFiles = children.flatMap { child -> collectDeleteFiles(repo, child, dirPath) }
-            childFiles + DeleteJobRepository.NewDeleteFile(
-                sourceFileId = item.id,
-                fileName = item.displayPath,
-                fileSize = 0,
-                isDirectory = true,
-                relativePath = parentRelativePath,
-            )
-        } else {
-            listOf(
-                DeleteJobRepository.NewDeleteFile(
-                    sourceFileId = item.id,
-                    fileName = item.displayPath,
-                    fileSize = item.size,
-                    isDirectory = false,
-                    relativePath = parentRelativePath,
-                ),
-            )
-        }
-    }
-
-    private suspend fun collectPasteFiles(
-        repo: FileRepository,
-        item: FileItem,
-        destinationRelativePath: String,
-    ): List<PasteJobRepository.NewPasteFile> {
-        return if (item.isDirectory) {
-            val dirPath = if (destinationRelativePath.isEmpty()) {
-                item.displayPath
-            } else {
-                "$destinationRelativePath/${item.displayPath}"
-            }
-            val children = repo.getFiles(item.id)
-            listOf(
-                PasteJobRepository.NewPasteFile(
-                    sourceFileId = item.id,
-                    fileName = item.displayPath,
-                    fileSize = 0,
-                    relativePath = destinationRelativePath,
-                    isDirectory = true,
-                ),
-            ) + children.flatMap { child -> collectPasteFiles(repo, child, dirPath) }
-        } else {
-            listOf(
-                PasteJobRepository.NewPasteFile(
-                    sourceFileId = item.id,
-                    fileName = item.displayPath,
-                    fileSize = item.size,
-                    relativePath = destinationRelativePath,
-                ),
-            )
-        }
     }
 
     private suspend fun handleFolderUpload(folderUri: android.net.Uri) {
