@@ -2,6 +2,7 @@ package net.matsudamper.folderviewer.repository
 
 import java.io.Closeable
 import java.io.InputStream
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.FlowCollector
 import net.matsudamper.folderviewer.common.FileObjectId
 
@@ -41,6 +42,13 @@ interface FileRepository {
 
 interface RandomAccessFileRepository : FileRepository {
     suspend fun openRandomAccess(fileId: FileObjectId.Item): RandomAccessSource
+}
+
+interface SearchableFileRepository : FileRepository {
+    /**
+     * [id]配下を再帰的に探索し、名前に[query]を含むファイルとフォルダを、見つかったフォルダごとにまとめて順次流す
+     */
+    fun searchByName(id: FileObjectId, query: String): Flow<List<FoundFile>>
 }
 
 interface RandomAccessSource : Closeable {
@@ -98,4 +106,12 @@ data class FileItem(
     val size: Long,
     val lastModified: Long,
     val cacheKey: String,
+)
+
+/**
+ * @property parentPath 検索の起点から見た親フォルダの相対パス。起点の直下にある場合は空文字
+ */
+data class FoundFile(
+    val file: FileItem,
+    val parentPath: String,
 )
