@@ -156,8 +156,7 @@ class FileSearchViewModel @AssistedInject constructor(
                 FileSearchUiState.ContentState.Found(files = viewModelState.results.map { it.uiItem })
             } else {
                 when (viewModelState.searchStatus) {
-                    SearchStatus.NotStarted -> FileSearchUiState.ContentState.Guide(searchTargetName = arg.displayPath)
-                    SearchStatus.Searching -> FileSearchUiState.ContentState.Searching
+                    SearchStatus.NotStarted, SearchStatus.Searching -> FileSearchUiState.ContentState.Blank
                     SearchStatus.Completed -> FileSearchUiState.ContentState.NotFound
                     SearchStatus.Failed -> FileSearchUiState.ContentState.Error
                 }

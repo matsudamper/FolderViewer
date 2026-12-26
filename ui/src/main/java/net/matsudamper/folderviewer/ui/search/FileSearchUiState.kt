@@ -11,8 +11,7 @@ data class FileSearchUiState(
     val callbacks: Callbacks,
 ) {
     sealed interface ContentState {
-        data class Guide(val searchTargetName: String) : ContentState
-        data object Searching : ContentState
+        data object Blank : ContentState
         data object NotFound : ContentState
         data object Error : ContentState
         data class Found(val files: List<FileBrowserUiState.UiFileItem.File>) : ContentState

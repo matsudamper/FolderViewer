@@ -201,15 +201,7 @@ private fun FileSearchBody(
     modifier: Modifier = Modifier,
 ) {
     when (contentState) {
-        is FileSearchUiState.ContentState.Guide -> {
-            FileSearchMessage(
-                modifier = modifier,
-                text = stringResource(R.string.file_search_guide, contentState.searchTargetName),
-                contentPadding = contentPadding,
-            )
-        }
-
-        is FileSearchUiState.ContentState.Searching -> Unit
+        is FileSearchUiState.ContentState.Blank -> Unit
 
         is FileSearchUiState.ContentState.NotFound -> {
             FileSearchMessage(
@@ -270,11 +262,11 @@ private fun FileSearchMessage(
 
 @Composable
 @Preview
-private fun FileSearchGuidePreview() {
+private fun FileSearchBlankPreview() {
     FileSearchPreviewContent(
         query = "",
         visibleSearchingProgress = false,
-        contentState = FileSearchUiState.ContentState.Guide(searchTargetName = "ローカルストレージ/Download"),
+        contentState = FileSearchUiState.ContentState.Blank,
     )
 }
 

@@ -130,7 +130,6 @@
     <string name="search">検索</string>
     <string name="file_search_query_placeholder">ファイル名やフォルダ名を入力</string>
     <string name="file_search_clear_query">検索文字を消去</string>
-    <string name="file_search_guide">検索する場所\n%1$s</string>
     <string name="file_search_not_found">一致するファイルやフォルダはありません</string>
     <string name="file_search_error">検索できませんでした</string>
     <string name="open_folder_with_external_app">外部アプリで開く</string>
