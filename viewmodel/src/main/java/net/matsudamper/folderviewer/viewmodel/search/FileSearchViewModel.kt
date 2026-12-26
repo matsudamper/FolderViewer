@@ -198,7 +198,7 @@ class FileSearchViewModel @AssistedInject constructor(
             throw e
         } catch (e: Exception) {
             e.printStackTrace()
-            uiEventChannel.send(FileSearchUiEvent.ShowSnackbar("外部アプリで開けませんでした: ${e.message}"))
+            uiEventChannel.send(FileSearchUiEvent.ShowSnackbar("ファイルを開けませんでした"))
         }
     }
 
