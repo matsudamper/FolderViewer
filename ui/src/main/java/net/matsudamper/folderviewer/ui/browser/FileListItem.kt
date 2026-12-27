@@ -34,6 +34,7 @@ import coil.compose.AsyncImagePainter
 import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import net.matsudamper.folderviewer.ui.R
+import net.matsudamper.folderviewer.ui.theme.FolderViewerTheme
 
 @Composable
 private fun DisabledContentProvider(
@@ -402,7 +403,7 @@ private fun FileIcon(
 @Preview(showBackground = true)
 @Composable
 private fun PreviewFileSmallListItem() {
-    MaterialTheme {
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
         FileSmallListItem(
             file = previewUiFileItem(),
             textOverflow = TextOverflow.Ellipsis,
@@ -415,7 +416,7 @@ private fun PreviewFileSmallListItem() {
 @Preview(showBackground = true)
 @Composable
 private fun PreviewFileMediumListItem() {
-    MaterialTheme {
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
         FileMediumListItem(
             file = previewUiFileItem(),
             textOverflow = TextOverflow.Ellipsis,
@@ -428,7 +429,7 @@ private fun PreviewFileMediumListItem() {
 @Preview(showBackground = true)
 @Composable
 private fun PreviewFileLargeListItem() {
-    MaterialTheme {
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
         FileLargeListItem(
             file = previewUiFileItem(),
             textOverflow = TextOverflow.Ellipsis,
@@ -441,7 +442,7 @@ private fun PreviewFileLargeListItem() {
 @Preview(showBackground = true)
 @Composable
 private fun PreviewFileSmallGridItem() {
-    MaterialTheme {
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
         FileSmallGridItem(
             file = previewUiFileItem(),
             textOverflow = TextOverflow.Ellipsis,
@@ -454,7 +455,7 @@ private fun PreviewFileSmallGridItem() {
 @Preview(showBackground = true)
 @Composable
 private fun PreviewFileLargeGridItem() {
-    MaterialTheme {
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
         FileLargeGridItem(
             file = previewUiFileItem(),
             textOverflow = TextOverflow.Ellipsis,

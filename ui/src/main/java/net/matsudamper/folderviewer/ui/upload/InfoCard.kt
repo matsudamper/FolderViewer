@@ -14,6 +14,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import net.matsudamper.folderviewer.ui.theme.FolderViewerTheme
 import net.matsudamper.folderviewer.ui.util.LinkedMessageText
 
 private fun insertLineBreakOpportunities(value: String): String = buildString {
@@ -104,7 +105,7 @@ internal fun InfoLinkRow(
 @Preview(showBackground = true, widthDp = 360)
 @Composable
 private fun InfoCardLongValuePreview() {
-    MaterialTheme {
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
         InfoCard(title = "ファイル情報") {
             InfoRow(
                 label = "パス",

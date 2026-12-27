@@ -27,6 +27,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import net.matsudamper.folderviewer.ui.R
+import net.matsudamper.folderviewer.ui.theme.FolderViewerTheme
 import net.matsudamper.folderviewer.ui.theme.MyTopAppBarDefaults
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -223,7 +224,7 @@ private val previewExtractCallbacks = object : ExtractDetailUiState.Callbacks {
 @Preview(showBackground = true)
 @Composable
 private fun ExtractDetailScreenDuplicateFilePreview() {
-    MaterialTheme {
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
         ExtractDetailScreen(
             uiState = ExtractDetailUiState(
                 jobName = "app.apk.xzを展開",
@@ -249,7 +250,7 @@ private fun ExtractDetailScreenDuplicateFilePreview() {
 @Preview(showBackground = true)
 @Composable
 private fun ExtractDetailScreenPreview() {
-    MaterialTheme {
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
         ExtractDetailScreen(
             uiState = ExtractDetailUiState(
                 jobName = "archive.zipを展開",
@@ -275,7 +276,7 @@ private fun ExtractDetailScreenPreview() {
 @Preview(showBackground = true)
 @Composable
 private fun ExtractDetailScreenRunningPreview() {
-    MaterialTheme {
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
         ExtractDetailScreen(
             uiState = ExtractDetailUiState(
                 jobName = "archive.zipを展開",

@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import net.matsudamper.folderviewer.ui.R
+import net.matsudamper.folderviewer.ui.theme.FolderViewerTheme
 import net.matsudamper.folderviewer.ui.theme.MyTopAppBarDefaults
 import net.matsudamper.folderviewer.ui.util.showDismissibleSnackbar
 
@@ -118,15 +119,17 @@ private fun SettingsTopBar(
 @Preview(showBackground = true)
 @Composable
 private fun SettingsScreenPreview() {
-    SettingsScreen(
-        uiState = SettingsUiState(
-            callbacks = object : SettingsUiState.Callbacks {
-                override fun onClearDiskCache() = Unit
-                override fun onOpenGitHubReleases() = Unit
-                override fun onBack() = Unit
-            },
-        ),
-        snackbarHostState = remember { SnackbarHostState() },
-        uiEvent = flow {},
-    )
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
+        SettingsScreen(
+            uiState = SettingsUiState(
+                callbacks = object : SettingsUiState.Callbacks {
+                    override fun onClearDiskCache() = Unit
+                    override fun onOpenGitHubReleases() = Unit
+                    override fun onBack() = Unit
+                },
+            ),
+            snackbarHostState = remember { SnackbarHostState() },
+            uiEvent = flow {},
+        )
+    }
 }
