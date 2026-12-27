@@ -14,6 +14,15 @@ android {
     defaultConfig {
         minSdk = 28
     }
+
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+            all {
+                it.maxHeapSize = "2g"
+            }
+        }
+    }
 }
 
 dependencies {
@@ -41,6 +50,8 @@ dependencies {
     implementation(libs.commonsCompress)
 
     testImplementation(libs.junit)
+    testImplementation(libs.androidxJunit)
+    testImplementation(libs.robolectric)
 
     implementation(libs.zstdJni) {
         artifact {

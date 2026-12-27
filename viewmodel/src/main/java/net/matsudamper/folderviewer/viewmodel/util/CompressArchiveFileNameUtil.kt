@@ -10,6 +10,9 @@ internal enum class CompressArchiveKind {
 }
 
 internal object CompressArchiveFileNameUtil {
+    private val trailingDuplicateCounter = Regex(""" \(\d+\)$""")
+    private val extensionBeforeDuplicateCounter = Regex("""^(.+)(\.(?=\d*[A-Za-z])[A-Za-z0-9]+)( \(\d+\))$""")
+
     fun normalizeFileName(fileName: String): String {
         if (!fileName.endsWith(".apk", ignoreCase = true)) {
             return fileName
@@ -28,17 +31,33 @@ internal object CompressArchiveFileNameUtil {
 
     fun defaultOutputName(fileName: String, kind: CompressArchiveKind): String {
         val normalized = normalizeFileName(fileName)
+        val duplicateCounter = trailingDuplicateCounter.find(normalized)?.value.orEmpty()
+        val archiveName = normalized.removeSuffix(duplicateCounter)
         return when (kind) {
-            CompressArchiveKind.Zip -> ZipFileUtil.zipFileDefaultFolderName(normalized)
-            CompressArchiveKind.TarGz -> dropSuffixes(normalized, ".tar.gz", ".tgz")
-            CompressArchiveKind.TarXz -> dropSuffixes(normalized, ".tar.xz", ".txz")
-            CompressArchiveKind.TarZst -> normalized.dropLast(".tar.zst".length)
-            CompressArchiveKind.Zst -> normalized.dropLast(".zst".length)
-            CompressArchiveKind.Xz -> normalized.dropLast(".xz".length)
+            CompressArchiveKind.Zip -> ZipFileUtil.zipFileDefaultFolderName(archiveName) + duplicateCounter
+
+            CompressArchiveKind.TarGz -> dropSuffixes(archiveName, ".tar.gz", ".tgz") + duplicateCounter
+
+            CompressArchiveKind.TarXz -> dropSuffixes(archiveName, ".tar.xz", ".txz") + duplicateCounter
+
+            CompressArchiveKind.TarZst -> archiveName.dropLast(".tar.zst".length) + duplicateCounter
+
+            CompressArchiveKind.Zst -> moveDuplicateCounterBeforeExtension(
+                archiveName.dropLast(".zst".length) + duplicateCounter,
+            )
+
+            CompressArchiveKind.Xz -> moveDuplicateCounterBeforeExtension(
+                archiveName.dropLast(".xz".length) + duplicateCounter,
+            )
         }
     }
 
-    private fun detectKindOnNormalizedName(fileName: String): CompressArchiveKind? {
+    private fun moveDuplicateCounterBeforeExtension(fileName: String): String {
+        return fileName.replace(extensionBeforeDuplicateCounter, "$1$3$2")
+    }
+
+    private fun detectKindOnNormalizedName(normalizedName: String): CompressArchiveKind? {
+        val fileName = normalizedName.replace(trailingDuplicateCounter, "")
         return when {
             fileName.endsWith(".tar.gz", ignoreCase = true) ||
                 fileName.endsWith(".tgz", ignoreCase = true) -> CompressArchiveKind.TarGz
