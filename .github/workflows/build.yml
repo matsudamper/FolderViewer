@@ -40,6 +40,9 @@ jobs:
       - name: Build with Gradle
         run: ./gradlew assembleDebug ktlintCheck detekt
 
+      - name: Run viewmodel unit tests
+        run: ./gradlew :viewmodel:testDebugUnitTest
+
       - name: Rename APK with branch and short hash
         if: github.event_name == 'pull_request'
         env:
