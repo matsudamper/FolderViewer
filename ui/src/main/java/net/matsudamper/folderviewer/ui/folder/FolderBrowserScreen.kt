@@ -64,6 +64,7 @@ import coil.compose.SubcomposeAsyncImageContent
 import net.matsudamper.folderviewer.ui.R
 import net.matsudamper.folderviewer.ui.browser.DisplayConfigDropDownMenu
 import net.matsudamper.folderviewer.ui.browser.UiDisplayConfig
+import net.matsudamper.folderviewer.ui.theme.FolderViewerTheme
 import net.matsudamper.folderviewer.ui.theme.MyTopAppBarDefaults
 import net.matsudamper.folderviewer.ui.util.formatBytes
 import net.matsudamper.folderviewer.ui.util.showDismissibleSnackbar
@@ -647,28 +648,30 @@ private fun PreviewGrid() {
 private fun PreviewBase(
     displayMode: UiDisplayConfig.DisplayMode,
 ) {
-    FolderBrowserScreen(
-        uiState = FolderBrowserUiState(
-            loadingIndicatorVisible = false,
-            isRefreshing = false,
-            visibleFavoriteButton = true,
-            title = "/storage/emulated/0/Documents",
-            isFavorite = false,
-            files = previewFiles,
-            folderSortConfig = FolderBrowserUiState.FileSortConfig(
-                key = FolderBrowserUiState.FileSortKey.Name,
-                isAscending = true,
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
+        FolderBrowserScreen(
+            uiState = FolderBrowserUiState(
+                loadingIndicatorVisible = false,
+                isRefreshing = false,
+                visibleFavoriteButton = true,
+                title = "/storage/emulated/0/Documents",
+                isFavorite = false,
+                files = previewFiles,
+                folderSortConfig = FolderBrowserUiState.FileSortConfig(
+                    key = FolderBrowserUiState.FileSortKey.Name,
+                    isAscending = true,
+                ),
+                fileSortConfig = FolderBrowserUiState.FileSortConfig(
+                    key = FolderBrowserUiState.FileSortKey.Name,
+                    isAscending = true,
+                ),
+                displayConfig = UiDisplayConfig(
+                    displayMode = displayMode,
+                    displaySize = UiDisplayConfig.DisplaySize.Medium,
+                ),
+                callbacks = previewCallbacks,
             ),
-            fileSortConfig = FolderBrowserUiState.FileSortConfig(
-                key = FolderBrowserUiState.FileSortKey.Name,
-                isAscending = true,
-            ),
-            displayConfig = UiDisplayConfig(
-                displayMode = displayMode,
-                displaySize = UiDisplayConfig.DisplaySize.Medium,
-            ),
-            callbacks = previewCallbacks,
-        ),
-        uiEvent = kotlinx.coroutines.flow.emptyFlow(),
-    )
+            uiEvent = kotlinx.coroutines.flow.emptyFlow(),
+        )
+    }
 }

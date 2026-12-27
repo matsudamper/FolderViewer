@@ -39,6 +39,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import net.matsudamper.folderviewer.ui.R
+import net.matsudamper.folderviewer.ui.theme.FolderViewerTheme
 import net.matsudamper.folderviewer.ui.util.plus
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
@@ -297,102 +298,104 @@ internal fun FileBrowserScreenContent(
 @Composable
 @Preview
 private fun Preview() {
-    FileBrowserScreenContent(
-        uiState = FileBrowserUiState(
-            visibleFolderBrowserButton = true,
-            visibleOpenFolderWithExternalAppButton = false,
-            visibleFavoriteButton = true,
-            isRefreshing = false,
-            title = "サンプルフォルダ",
-            isFavorite = false,
-            sortConfig = FileBrowserUiState.FileSortConfig(
-                key = FileBrowserUiState.FileSortKey.Name,
-                isAscending = true,
-            ),
-            displayConfig = UiDisplayConfig(
-                displayMode = UiDisplayConfig.DisplayMode.List,
-                displaySize = UiDisplayConfig.DisplaySize.Medium,
-            ),
-            isSelectionMode = false,
-            selectedCount = 0,
-            visibleCompressMenu = true,
-            visibleRenameMenu = false,
-            visibleExtractMenu = true,
-            isPasteMode = false,
-            extractDialog = null,
-            renameDialog = null,
-            callbacks = object : FileBrowserUiState.Callbacks {
-                override fun onRefresh() = Unit
-                override fun onBack() = Unit
-                override fun onSortConfigChanged(config: FileBrowserUiState.FileSortConfig) = Unit
-                override fun onDisplayModeChanged(config: UiDisplayConfig) = Unit
-                override fun onFolderBrowserClick() = Unit
-                override fun onFavoriteClick() = Unit
-                override fun onUploadFileClick() = Unit
-                override fun onUploadFolderClick() = Unit
-                override fun onUploadFileSelected(uri: Uri, fileName: String) = Unit
-                override fun onUploadFolderSelected(uri: Uri) = Unit
-                override fun onCreateDirectoryClick() = Unit
-                override fun onConfirmCreateDirectory(directoryName: String) = Unit
-                override fun onOpenFolderWithExternalAppClick() = Unit
-                override fun onCancelSelection() = Unit
-                override fun onSelectAllClick() = Unit
-                override fun onCopyClick() = Unit
-                override fun onCutClick() = Unit
-                override fun onShareClick() = Unit
-                override fun onOpenSelectedClick() = Unit
-                override fun onRenameClick() = Unit
-                override fun onRenameInputChange(input: String) = Unit
-                override fun onDismissRename() = Unit
-                override fun onConfirmRename() = Unit
-                override fun onCompressClick() = Unit
-                override fun onConfirmCompress(fileName: String) = Unit
-                override fun onExtractClick() = Unit
-                override fun onExtractPermissionResult() = Unit
-                override fun onOpenExtractResult(jobId: Long) = Unit
-                override fun onDeleteClick() = Unit
-                override fun onConfirmDelete() = Unit
-                override fun onPasteClick() = Unit
-                override fun onPastePermissionResult() = Unit
-                override fun onDeletePermissionResult() = Unit
-                override fun onCancelPaste() = Unit
-            },
-            contentState = FileBrowserUiState.ContentState.Content(
-                files = listOf(
-                    FileBrowserUiState.UiFileItem.File(
-                        name = "ドキュメント",
-                        key = "doc1",
-                        isDirectory = true,
-                        subText = "2026/01/01 00:00",
-                        thumbnail = null,
-                        isSelected = false,
-                        isLastOpened = false,
-                        enabled = true,
-                        callbacks = object : FileBrowserUiState.UiFileItem.File.Callbacks {
-                            override fun onClick() = Unit
-                            override fun onLongClick() = Unit
-                            override fun onCheckedChange(checked: Boolean) = Unit
-                        },
-                    ),
-                    FileBrowserUiState.UiFileItem.File(
-                        name = "sample.txt",
-                        key = "file1",
-                        isDirectory = false,
-                        subText = "2026/01/01 00:00  1.0 KB",
-                        thumbnail = null,
-                        isSelected = false,
-                        isLastOpened = false,
-                        enabled = true,
-                        callbacks = object : FileBrowserUiState.UiFileItem.File.Callbacks {
-                            override fun onClick() = Unit
-                            override fun onLongClick() = Unit
-                            override fun onCheckedChange(checked: Boolean) = Unit
-                        },
-                    ),
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
+        FileBrowserScreenContent(
+            uiState = FileBrowserUiState(
+                visibleFolderBrowserButton = true,
+                visibleOpenFolderWithExternalAppButton = false,
+                visibleFavoriteButton = true,
+                isRefreshing = false,
+                title = "サンプルフォルダ",
+                isFavorite = false,
+                sortConfig = FileBrowserUiState.FileSortConfig(
+                    key = FileBrowserUiState.FileSortKey.Name,
+                    isAscending = true,
                 ),
-                favorites = listOf(),
+                displayConfig = UiDisplayConfig(
+                    displayMode = UiDisplayConfig.DisplayMode.List,
+                    displaySize = UiDisplayConfig.DisplaySize.Medium,
+                ),
+                isSelectionMode = false,
+                selectedCount = 0,
+                visibleCompressMenu = true,
+                visibleRenameMenu = false,
+                visibleExtractMenu = true,
+                isPasteMode = false,
+                extractDialog = null,
+                renameDialog = null,
+                callbacks = object : FileBrowserUiState.Callbacks {
+                    override fun onRefresh() = Unit
+                    override fun onBack() = Unit
+                    override fun onSortConfigChanged(config: FileBrowserUiState.FileSortConfig) = Unit
+                    override fun onDisplayModeChanged(config: UiDisplayConfig) = Unit
+                    override fun onFolderBrowserClick() = Unit
+                    override fun onFavoriteClick() = Unit
+                    override fun onUploadFileClick() = Unit
+                    override fun onUploadFolderClick() = Unit
+                    override fun onUploadFileSelected(uri: Uri, fileName: String) = Unit
+                    override fun onUploadFolderSelected(uri: Uri) = Unit
+                    override fun onCreateDirectoryClick() = Unit
+                    override fun onConfirmCreateDirectory(directoryName: String) = Unit
+                    override fun onOpenFolderWithExternalAppClick() = Unit
+                    override fun onCancelSelection() = Unit
+                    override fun onSelectAllClick() = Unit
+                    override fun onCopyClick() = Unit
+                    override fun onCutClick() = Unit
+                    override fun onShareClick() = Unit
+                    override fun onOpenSelectedClick() = Unit
+                    override fun onRenameClick() = Unit
+                    override fun onRenameInputChange(input: String) = Unit
+                    override fun onDismissRename() = Unit
+                    override fun onConfirmRename() = Unit
+                    override fun onCompressClick() = Unit
+                    override fun onConfirmCompress(fileName: String) = Unit
+                    override fun onExtractClick() = Unit
+                    override fun onExtractPermissionResult() = Unit
+                    override fun onOpenExtractResult(jobId: Long) = Unit
+                    override fun onDeleteClick() = Unit
+                    override fun onConfirmDelete() = Unit
+                    override fun onPasteClick() = Unit
+                    override fun onPastePermissionResult() = Unit
+                    override fun onDeletePermissionResult() = Unit
+                    override fun onCancelPaste() = Unit
+                },
+                contentState = FileBrowserUiState.ContentState.Content(
+                    files = listOf(
+                        FileBrowserUiState.UiFileItem.File(
+                            name = "ドキュメント",
+                            key = "doc1",
+                            isDirectory = true,
+                            subText = "2026/01/01 00:00",
+                            thumbnail = null,
+                            isSelected = false,
+                            isLastOpened = false,
+                            enabled = true,
+                            callbacks = object : FileBrowserUiState.UiFileItem.File.Callbacks {
+                                override fun onClick() = Unit
+                                override fun onLongClick() = Unit
+                                override fun onCheckedChange(checked: Boolean) = Unit
+                            },
+                        ),
+                        FileBrowserUiState.UiFileItem.File(
+                            name = "sample.txt",
+                            key = "file1",
+                            isDirectory = false,
+                            subText = "2026/01/01 00:00  1.0 KB",
+                            thumbnail = null,
+                            isSelected = false,
+                            isLastOpened = false,
+                            enabled = true,
+                            callbacks = object : FileBrowserUiState.UiFileItem.File.Callbacks {
+                                override fun onClick() = Unit
+                                override fun onLongClick() = Unit
+                                override fun onCheckedChange(checked: Boolean) = Unit
+                            },
+                        ),
+                    ),
+                    favorites = listOf(),
+                ),
             ),
-        ),
-        snackbarHostState = SnackbarHostState(),
-    )
+            snackbarHostState = SnackbarHostState(),
+        )
+    }
 }

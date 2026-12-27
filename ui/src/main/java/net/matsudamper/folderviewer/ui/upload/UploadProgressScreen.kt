@@ -38,6 +38,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import net.matsudamper.folderviewer.ui.R
+import net.matsudamper.folderviewer.ui.theme.FolderViewerTheme
 import net.matsudamper.folderviewer.ui.theme.MyTopAppBarDefaults
 
 @Composable
@@ -477,62 +478,64 @@ private val previewPasteCallbacks = object : UploadProgressUiState.PasteCallback
 @Preview(showBackground = true)
 @Composable
 private fun UploadProgressScreenPastePreview() {
-    UploadProgressScreen(
-        uiState = UploadProgressUiState(
-            uploadItems = listOf(
-                UploadProgressUiState.UploadItem.Paste(
-                    key = "1",
-                    name = "コピー 10件",
-                    description = "folder/file1.txt",
-                    state = UploadProgressUiState.UploadState.RUNNING,
-                    detailNavigationEnabled = true,
-                    currentFileProgress = 0.3f,
-                    progress = 0.5f,
-                    progressText = "コピー 10件 - 5完了 5未完了 (50.0MB/100.0MB)",
-                    callbacks = previewItemCallbacks,
-                    pauseButtonVisible = true,
-                    pausePendingIndicatorVisible = false,
-                    resumeButtonVisible = false,
-                    cancelButtonVisible = true,
-                    pasteCallbacks = previewPasteCallbacks,
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
+        UploadProgressScreen(
+            uiState = UploadProgressUiState(
+                uploadItems = listOf(
+                    UploadProgressUiState.UploadItem.Paste(
+                        key = "1",
+                        name = "コピー 10件",
+                        description = "folder/file1.txt",
+                        state = UploadProgressUiState.UploadState.RUNNING,
+                        detailNavigationEnabled = true,
+                        currentFileProgress = 0.3f,
+                        progress = 0.5f,
+                        progressText = "コピー 10件 - 5完了 5未完了 (50.0MB/100.0MB)",
+                        callbacks = previewItemCallbacks,
+                        pauseButtonVisible = true,
+                        pausePendingIndicatorVisible = false,
+                        resumeButtonVisible = false,
+                        cancelButtonVisible = true,
+                        pasteCallbacks = previewPasteCallbacks,
+                    ),
+                    UploadProgressUiState.UploadItem.Paste(
+                        key = "2",
+                        name = "コピー 8件",
+                        description = "folder/file2.txt",
+                        state = UploadProgressUiState.UploadState.RUNNING,
+                        detailNavigationEnabled = true,
+                        currentFileProgress = 0.6f,
+                        progress = 0.4f,
+                        progressText = "コピー 8件 - 一時停止中",
+                        callbacks = previewItemCallbacks,
+                        pauseButtonVisible = false,
+                        pausePendingIndicatorVisible = true,
+                        resumeButtonVisible = false,
+                        cancelButtonVisible = true,
+                        pasteCallbacks = previewPasteCallbacks,
+                    ),
+                    UploadProgressUiState.UploadItem.Paste(
+                        key = "3",
+                        name = "カット 3件",
+                        description = "folder/file3.txt",
+                        state = UploadProgressUiState.UploadState.PAUSED,
+                        detailNavigationEnabled = true,
+                        currentFileProgress = null,
+                        progress = 0.2f,
+                        progressText = "カット 3件",
+                        callbacks = previewItemCallbacks,
+                        pauseButtonVisible = false,
+                        pausePendingIndicatorVisible = false,
+                        resumeButtonVisible = true,
+                        cancelButtonVisible = false,
+                        pasteCallbacks = previewPasteCallbacks,
+                    ),
                 ),
-                UploadProgressUiState.UploadItem.Paste(
-                    key = "2",
-                    name = "コピー 8件",
-                    description = "folder/file2.txt",
-                    state = UploadProgressUiState.UploadState.RUNNING,
-                    detailNavigationEnabled = true,
-                    currentFileProgress = 0.6f,
-                    progress = 0.4f,
-                    progressText = "コピー 8件 - 一時停止中",
-                    callbacks = previewItemCallbacks,
-                    pauseButtonVisible = false,
-                    pausePendingIndicatorVisible = true,
-                    resumeButtonVisible = false,
-                    cancelButtonVisible = true,
-                    pasteCallbacks = previewPasteCallbacks,
-                ),
-                UploadProgressUiState.UploadItem.Paste(
-                    key = "3",
-                    name = "カット 3件",
-                    description = "folder/file3.txt",
-                    state = UploadProgressUiState.UploadState.PAUSED,
-                    detailNavigationEnabled = true,
-                    currentFileProgress = null,
-                    progress = 0.2f,
-                    progressText = "カット 3件",
-                    callbacks = previewItemCallbacks,
-                    pauseButtonVisible = false,
-                    pausePendingIndicatorVisible = false,
-                    resumeButtonVisible = true,
-                    cancelButtonVisible = false,
-                    pasteCallbacks = previewPasteCallbacks,
-                ),
+                showClearConfirmDialog = false,
+                callbacks = previewCallbacks,
             ),
-            showClearConfirmDialog = false,
-            callbacks = previewCallbacks,
-        ),
-    )
+        )
+    }
 }
 
 @Composable

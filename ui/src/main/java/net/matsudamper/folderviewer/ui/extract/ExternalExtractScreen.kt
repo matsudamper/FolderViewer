@@ -9,6 +9,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import net.matsudamper.folderviewer.ui.browser.ExtractDialogMode
 import net.matsudamper.folderviewer.ui.browser.ExtractDialogUiState
 import net.matsudamper.folderviewer.ui.browser.FileBrowserExtractDialog
+import net.matsudamper.folderviewer.ui.theme.FolderViewerTheme
 
 @Composable
 fun ExternalExtractScreen(
@@ -27,38 +28,40 @@ fun ExternalExtractScreen(
 @Preview
 @Composable
 private fun ExternalExtractScreenPreview() {
-    ExternalExtractScreen(
-        uiState = ExternalExtractUiState(
-            dialog = ExtractDialogUiState(
-                defaultName = "archive",
-                mode = ExtractDialogMode.ZipFolder,
-                hintMessage = null,
-                nameInputVisible = false,
-                progressVisible = false,
-                progress = null,
-                progressText = null,
-                statusMessage = "archiveに展開しました",
-                statusMessageLinkText = null,
-                deleteSourceCheckboxVisible = true,
-                resultButtonsVisible = true,
-                resultButtonsEnabled = true,
-                openButtonEnabled = true,
-                callbacks = object : ExtractDialogUiState.Callbacks {
-                    override fun onDismissRequest() = Unit
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
+        ExternalExtractScreen(
+            uiState = ExternalExtractUiState(
+                dialog = ExtractDialogUiState(
+                    defaultName = "archive",
+                    mode = ExtractDialogMode.ZipFolder,
+                    hintMessage = null,
+                    nameInputVisible = false,
+                    progressVisible = false,
+                    progress = null,
+                    progressText = null,
+                    statusMessage = "archiveに展開しました",
+                    statusMessageLinkText = null,
+                    deleteSourceCheckboxVisible = true,
+                    resultButtonsVisible = true,
+                    resultButtonsEnabled = true,
+                    openButtonEnabled = true,
+                    callbacks = object : ExtractDialogUiState.Callbacks {
+                        override fun onDismissRequest() = Unit
 
-                    override fun onClose() = Unit
+                        override fun onClose() = Unit
 
-                    override fun onConfirm(outputName: String) = Unit
+                        override fun onConfirm(outputName: String) = Unit
 
-                    override fun onOpenResult() = Unit
+                        override fun onOpenResult() = Unit
 
-                    override fun onOpenDetail() = Unit
+                        override fun onOpenDetail() = Unit
 
-                    override fun onDeleteSourceRequested() = Unit
+                        override fun onDeleteSourceRequested() = Unit
 
-                    override fun onStatusMessageLinkClick() = Unit
-                },
+                        override fun onStatusMessageLinkClick() = Unit
+                    },
+                ),
             ),
-        ),
-    )
+        )
+    }
 }

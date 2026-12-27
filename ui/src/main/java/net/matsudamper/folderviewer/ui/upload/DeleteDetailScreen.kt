@@ -26,6 +26,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import net.matsudamper.folderviewer.ui.R
+import net.matsudamper.folderviewer.ui.theme.FolderViewerTheme
 import net.matsudamper.folderviewer.ui.theme.MyTopAppBarDefaults
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -182,7 +183,7 @@ private val previewDeleteCallbacks = object : DeleteDetailUiState.Callbacks {
 @Preview(showBackground = true)
 @Composable
 private fun DeleteDetailScreenPreview() {
-    MaterialTheme {
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
         DeleteDetailScreen(
             uiState = DeleteDetailUiState(
                 jobName = "3件を削除",
