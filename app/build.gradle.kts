@@ -8,7 +8,8 @@ plugins {
 
 android {
     namespace = "net.matsudamper.folderviewer"
-    compileSdk = 37
+    compileSdk = libs.versions.androidCompileSdk.get().toInt()
+    compileSdkMinor = libs.versions.androidCompileSdkMinor.get().toInt()
 
     defaultConfig {
         applicationId = "net.matsudamper.folderviewer"
