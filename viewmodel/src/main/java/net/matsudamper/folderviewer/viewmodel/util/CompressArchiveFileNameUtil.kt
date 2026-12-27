@@ -10,8 +10,8 @@ internal enum class CompressArchiveKind {
 }
 
 internal object CompressArchiveFileNameUtil {
-    private val trailingDuplicateCounter = Regex(""" \(\d+\)$""")
-    private val extensionBeforeDuplicateCounter = Regex("""^(.+)(\.(?=\d*[A-Za-z])[A-Za-z0-9]+)( \(\d+\))$""")
+    private val trailingDuplicateCounter = Regex("""( \(\d+\))+$""")
+    private val extensionBeforeDuplicateCounter = Regex("""^(.+)(\.(?=\d*[A-Za-z])[A-Za-z0-9]+)((?: \(\d+\))+)$""")
 
     fun normalizeFileName(fileName: String): String {
         if (!fileName.endsWith(".apk", ignoreCase = true)) {

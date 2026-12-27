@@ -123,6 +123,9 @@ internal class ExtractableFileNameUtilTest {
             "foo (1).apk.zst" to "foo (1).apk",
             "foo.apk (12).xz" to "foo (12).apk",
             "movie.mp4 (1).zst" to "movie (1).mp4",
+            "foo.apk (1).zst (1)" to "foo (1) (1).apk",
+            "foo.apk (1) (2).xz" to "foo (1) (2).apk",
+            "foo.apk.zst (1) (2)" to "foo (1) (2).apk",
         ).forEach { (fileName, expected) ->
             assertEquals(fileName, expected, detectAndGetOutputName(fileName))
         }
