@@ -32,6 +32,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import net.matsudamper.folderviewer.ui.R
+import net.matsudamper.folderviewer.ui.theme.FolderViewerTheme
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -305,91 +306,99 @@ private val previewUploadFiles = listOf(
 @Preview(showBackground = true)
 @Composable
 private fun UploadDetailScreenUploadingPreview() {
-    UploadDetailScreen(
-        uiState = UploadDetailUiState(
-            name = "test_file.txt",
-            isFolder = false,
-            displayPath = "/storage/smb/documents",
-            storageName = "NAS",
-            uploadStatus = UploadDetailUiState.UploadStatus.UPLOADING,
-            errorMessage = null,
-            errorCause = null,
-            progressText = null,
-            progress = null,
-            currentUploadFile = null,
-            files = previewUploadFiles,
-            fileFilter = previewUploadFileFilter,
-            callbacks = previewCallbacks,
-        ),
-    )
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
+        UploadDetailScreen(
+            uiState = UploadDetailUiState(
+                name = "test_file.txt",
+                isFolder = false,
+                displayPath = "/storage/smb/documents",
+                storageName = "NAS",
+                uploadStatus = UploadDetailUiState.UploadStatus.UPLOADING,
+                errorMessage = null,
+                errorCause = null,
+                progressText = null,
+                progress = null,
+                currentUploadFile = null,
+                files = previewUploadFiles,
+                fileFilter = previewUploadFileFilter,
+                callbacks = previewCallbacks,
+            ),
+        )
+    }
 }
 
 @Preview(showBackground = true)
 @Composable
 private fun UploadDetailScreenFolderUploadingPreview() {
-    UploadDetailScreen(
-        uiState = UploadDetailUiState(
-            name = "photos",
-            isFolder = true,
-            displayPath = "/storage/smb/backup",
-            storageName = "NAS",
-            uploadStatus = UploadDetailUiState.UploadStatus.UPLOADING,
-            errorMessage = null,
-            errorCause = null,
-            progressText = "50.0MB/200.0MB",
-            progress = 0.25f,
-            currentUploadFile = UploadDetailUiState.CurrentUploadFile(
-                name = "photo2.jpg",
-                progressText = "25.0MB/75.0MB",
-                progress = 0.33f,
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
+        UploadDetailScreen(
+            uiState = UploadDetailUiState(
+                name = "photos",
+                isFolder = true,
+                displayPath = "/storage/smb/backup",
+                storageName = "NAS",
+                uploadStatus = UploadDetailUiState.UploadStatus.UPLOADING,
+                errorMessage = null,
+                errorCause = null,
+                progressText = "50.0MB/200.0MB",
+                progress = 0.25f,
+                currentUploadFile = UploadDetailUiState.CurrentUploadFile(
+                    name = "photo2.jpg",
+                    progressText = "25.0MB/75.0MB",
+                    progress = 0.33f,
+                ),
+                files = previewUploadFiles,
+                fileFilter = previewUploadFileFilter,
+                callbacks = previewCallbacks,
             ),
-            files = previewUploadFiles,
-            fileFilter = previewUploadFileFilter,
-            callbacks = previewCallbacks,
-        ),
-    )
+        )
+    }
 }
 
 @Preview(showBackground = true)
 @Composable
 private fun UploadDetailScreenErrorPreview() {
-    UploadDetailScreen(
-        uiState = UploadDetailUiState(
-            name = "test_file.txt",
-            isFolder = false,
-            displayPath = "/storage/smb/documents",
-            storageName = "NAS",
-            uploadStatus = UploadDetailUiState.UploadStatus.FAILED,
-            errorMessage = "Connection timed out",
-            errorCause = "java.net.SocketTimeoutException: connect timed out",
-            progressText = null,
-            progress = null,
-            currentUploadFile = null,
-            files = previewUploadFiles,
-            fileFilter = previewUploadFileFilter,
-            callbacks = previewCallbacks,
-        ),
-    )
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
+        UploadDetailScreen(
+            uiState = UploadDetailUiState(
+                name = "test_file.txt",
+                isFolder = false,
+                displayPath = "/storage/smb/documents",
+                storageName = "NAS",
+                uploadStatus = UploadDetailUiState.UploadStatus.FAILED,
+                errorMessage = "Connection timed out",
+                errorCause = "java.net.SocketTimeoutException: connect timed out",
+                progressText = null,
+                progress = null,
+                currentUploadFile = null,
+                files = previewUploadFiles,
+                fileFilter = previewUploadFileFilter,
+                callbacks = previewCallbacks,
+            ),
+        )
+    }
 }
 
 @Preview(showBackground = true)
 @Composable
 private fun UploadDetailScreenSuccessPreview() {
-    UploadDetailScreen(
-        uiState = UploadDetailUiState(
-            name = "photos",
-            isFolder = true,
-            displayPath = "/storage/smb/backup",
-            storageName = "SharePoint",
-            uploadStatus = UploadDetailUiState.UploadStatus.SUCCEEDED,
-            errorMessage = null,
-            errorCause = null,
-            progressText = null,
-            progress = null,
-            currentUploadFile = null,
-            files = previewUploadFiles,
-            fileFilter = previewUploadFileFilter,
-            callbacks = previewCallbacks,
-        ),
-    )
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
+        UploadDetailScreen(
+            uiState = UploadDetailUiState(
+                name = "photos",
+                isFolder = true,
+                displayPath = "/storage/smb/backup",
+                storageName = "SharePoint",
+                uploadStatus = UploadDetailUiState.UploadStatus.SUCCEEDED,
+                errorMessage = null,
+                errorCause = null,
+                progressText = null,
+                progress = null,
+                currentUploadFile = null,
+                files = previewUploadFiles,
+                fileFilter = previewUploadFileFilter,
+                callbacks = previewCallbacks,
+            ),
+        )
+    }
 }

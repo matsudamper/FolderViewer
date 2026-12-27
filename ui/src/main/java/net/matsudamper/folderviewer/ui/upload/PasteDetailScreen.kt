@@ -44,6 +44,7 @@ import net.matsudamper.folderviewer.coil.FileImageSource
 import net.matsudamper.folderviewer.common.FileObjectId
 import net.matsudamper.folderviewer.common.StorageId
 import net.matsudamper.folderviewer.ui.R
+import net.matsudamper.folderviewer.ui.theme.FolderViewerTheme
 import net.matsudamper.folderviewer.ui.theme.MyTopAppBarDefaults
 import net.matsudamper.folderviewer.ui.upload.PasteDetailUiState.Status
 
@@ -516,65 +517,69 @@ private val previewPasteCallbacks = object : PasteDetailUiState.Callbacks {
 @Preview(showBackground = true)
 @Composable
 private fun PasteDetailScreenRunningPreview() {
-    PasteDetailScreen(
-        uiState = PasteDetailUiState(
-            jobName = "10ファイルをコピー",
-            statusText = "実行中",
-            status = Status.RUNNING,
-            errorMessage = null,
-            errorCause = null,
-            duplicateFiles = listOf(),
-            files = listOf(),
-            fileFilter = previewPasteFileFilter,
-            bottomBarVisible = false,
-            retryButtonVisible = false,
-            applyButtonVisible = false,
-            applyButtonEnabled = false,
-            progress = 0.4f,
-            fileCountText = "4/10",
-            sizeProgressText = "40.0MB / 100.0MB",
-            currentFileName = "folder/file.txt",
-            currentFileProgress = 0.6f,
-            controlRowVisible = true,
-            pauseButtonVisible = true,
-            pausePendingIndicatorVisible = false,
-            resumeButtonVisible = false,
-            cancelButtonVisible = true,
-            callbacks = previewPasteCallbacks,
-        ),
-    )
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
+        PasteDetailScreen(
+            uiState = PasteDetailUiState(
+                jobName = "10ファイルをコピー",
+                statusText = "実行中",
+                status = Status.RUNNING,
+                errorMessage = null,
+                errorCause = null,
+                duplicateFiles = listOf(),
+                files = listOf(),
+                fileFilter = previewPasteFileFilter,
+                bottomBarVisible = false,
+                retryButtonVisible = false,
+                applyButtonVisible = false,
+                applyButtonEnabled = false,
+                progress = 0.4f,
+                fileCountText = "4/10",
+                sizeProgressText = "40.0MB / 100.0MB",
+                currentFileName = "folder/file.txt",
+                currentFileProgress = 0.6f,
+                controlRowVisible = true,
+                pauseButtonVisible = true,
+                pausePendingIndicatorVisible = false,
+                resumeButtonVisible = false,
+                cancelButtonVisible = true,
+                callbacks = previewPasteCallbacks,
+            ),
+        )
+    }
 }
 
 @Preview(showBackground = true)
 @Composable
 private fun PasteDetailScreenPausedPreview() {
-    PasteDetailScreen(
-        uiState = PasteDetailUiState(
-            jobName = "10ファイルをコピー",
-            statusText = "一時停止",
-            status = Status.PAUSED,
-            errorMessage = null,
-            errorCause = null,
-            duplicateFiles = listOf(),
-            files = listOf(),
-            fileFilter = previewPasteFileFilter,
-            bottomBarVisible = false,
-            retryButtonVisible = false,
-            applyButtonVisible = false,
-            applyButtonEnabled = false,
-            progress = null,
-            fileCountText = null,
-            sizeProgressText = null,
-            currentFileName = null,
-            currentFileProgress = null,
-            controlRowVisible = true,
-            pauseButtonVisible = false,
-            pausePendingIndicatorVisible = false,
-            resumeButtonVisible = true,
-            cancelButtonVisible = false,
-            callbacks = previewPasteCallbacks,
-        ),
-    )
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
+        PasteDetailScreen(
+            uiState = PasteDetailUiState(
+                jobName = "10ファイルをコピー",
+                statusText = "一時停止",
+                status = Status.PAUSED,
+                errorMessage = null,
+                errorCause = null,
+                duplicateFiles = listOf(),
+                files = listOf(),
+                fileFilter = previewPasteFileFilter,
+                bottomBarVisible = false,
+                retryButtonVisible = false,
+                applyButtonVisible = false,
+                applyButtonEnabled = false,
+                progress = null,
+                fileCountText = null,
+                sizeProgressText = null,
+                currentFileName = null,
+                currentFileProgress = null,
+                controlRowVisible = true,
+                pauseButtonVisible = false,
+                pausePendingIndicatorVisible = false,
+                resumeButtonVisible = true,
+                cancelButtonVisible = false,
+                callbacks = previewPasteCallbacks,
+            ),
+        )
+    }
 }
 
 private val previewPasteFileFilter = OperationFileFilter(
@@ -589,129 +594,133 @@ private val previewPasteFileFilter = OperationFileFilter(
 @Preview(showBackground = true)
 @Composable
 private fun PasteDetailScreenDuplicatePreview() {
-    PasteDetailScreen(
-        uiState = PasteDetailUiState(
-            jobName = "テストジョブ",
-            statusText = "重複ファイルの解決を待っています",
-            status = Status.WAITING_RESOLUTION,
-            errorMessage = null,
-            errorCause = null,
-            duplicateFiles = listOf(
-                PasteDetailUiState.DuplicateFileItem(
-                    key = "1",
-                    fileName = "photo.jpg",
-                    sourcePath = "/sdcard/DCIM/photo.jpg",
-                    sourceSize = 1024L * 512,
-                    sourceSizeText = "512 KB",
-                    destinationPath = "/sdcard/Photos/photo.jpg",
-                    destinationSize = 1024L * 256,
-                    destinationSizeText = "256 KB",
-                    sourceThumbnail = null,
-                    destinationThumbnail = null,
-                    resolution = null,
-                    onKeepDestination = {},
-                    onOverwriteWithSource = {},
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
+        PasteDetailScreen(
+            uiState = PasteDetailUiState(
+                jobName = "テストジョブ",
+                statusText = "重複ファイルの解決を待っています",
+                status = Status.WAITING_RESOLUTION,
+                errorMessage = null,
+                errorCause = null,
+                duplicateFiles = listOf(
+                    PasteDetailUiState.DuplicateFileItem(
+                        key = "1",
+                        fileName = "photo.jpg",
+                        sourcePath = "/sdcard/DCIM/photo.jpg",
+                        sourceSize = 1024L * 512,
+                        sourceSizeText = "512 KB",
+                        destinationPath = "/sdcard/Photos/photo.jpg",
+                        destinationSize = 1024L * 256,
+                        destinationSizeText = "256 KB",
+                        sourceThumbnail = null,
+                        destinationThumbnail = null,
+                        resolution = null,
+                        onKeepDestination = {},
+                        onOverwriteWithSource = {},
+                    ),
+                    PasteDetailUiState.DuplicateFileItem(
+                        key = "2",
+                        fileName = "document.pdf",
+                        sourcePath = "/sdcard/Downloads/document.pdf",
+                        sourceSize = 1024L * 1024 * 2,
+                        sourceSizeText = "2 MB",
+                        destinationPath = "/sdcard/Documents/document.pdf",
+                        destinationSize = 1024L * 1024,
+                        destinationSizeText = "1 MB",
+                        sourceThumbnail = null,
+                        destinationThumbnail = null,
+                        resolution = PasteDetailUiState.Resolution.KEEP_DESTINATION,
+                        onKeepDestination = {},
+                        onOverwriteWithSource = {},
+                    ),
                 ),
-                PasteDetailUiState.DuplicateFileItem(
-                    key = "2",
-                    fileName = "document.pdf",
-                    sourcePath = "/sdcard/Downloads/document.pdf",
-                    sourceSize = 1024L * 1024 * 2,
-                    sourceSizeText = "2 MB",
-                    destinationPath = "/sdcard/Documents/document.pdf",
-                    destinationSize = 1024L * 1024,
-                    destinationSizeText = "1 MB",
-                    sourceThumbnail = null,
-                    destinationThumbnail = null,
-                    resolution = PasteDetailUiState.Resolution.KEEP_DESTINATION,
-                    onKeepDestination = {},
-                    onOverwriteWithSource = {},
-                ),
+                files = listOf(),
+                fileFilter = previewPasteFileFilter,
+                bottomBarVisible = true,
+                retryButtonVisible = false,
+                applyButtonVisible = true,
+                applyButtonEnabled = false,
+                progress = null,
+                fileCountText = null,
+                sizeProgressText = null,
+                currentFileName = null,
+                currentFileProgress = null,
+                controlRowVisible = false,
+                pauseButtonVisible = false,
+                pausePendingIndicatorVisible = false,
+                resumeButtonVisible = false,
+                cancelButtonVisible = false,
+                callbacks = previewPasteCallbacks,
             ),
-            files = listOf(),
-            fileFilter = previewPasteFileFilter,
-            bottomBarVisible = true,
-            retryButtonVisible = false,
-            applyButtonVisible = true,
-            applyButtonEnabled = false,
-            progress = null,
-            fileCountText = null,
-            sizeProgressText = null,
-            currentFileName = null,
-            currentFileProgress = null,
-            controlRowVisible = false,
-            pauseButtonVisible = false,
-            pausePendingIndicatorVisible = false,
-            resumeButtonVisible = false,
-            cancelButtonVisible = false,
-            callbacks = previewPasteCallbacks,
-        ),
-    )
+        )
+    }
 }
 
 @Preview(showBackground = true)
 @Composable
 private fun PasteDetailScreenCompletedWithPendingResolutionPreview() {
-    PasteDetailScreen(
-        uiState = PasteDetailUiState(
-            jobName = "テストジョブ",
-            statusText = "完了",
-            status = Status.COMPLETED,
-            errorMessage = null,
-            errorCause = null,
-            duplicateFiles = listOf(
-                PasteDetailUiState.DuplicateFileItem(
-                    key = "1",
-                    fileName = "photo.jpg",
-                    sourcePath = "/sdcard/DCIM/photo.jpg",
-                    sourceSize = 1024L * 512,
-                    sourceSizeText = "512 KB",
-                    destinationPath = "/sdcard/Photos/photo.jpg",
-                    destinationSize = 1024L * 256,
-                    destinationSizeText = "256 KB",
-                    sourceThumbnail = null,
-                    destinationThumbnail = null,
-                    resolution = PasteDetailUiState.Resolution.OVERWRITE_WITH_SOURCE,
-                    onKeepDestination = {},
-                    onOverwriteWithSource = {},
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
+        PasteDetailScreen(
+            uiState = PasteDetailUiState(
+                jobName = "テストジョブ",
+                statusText = "完了",
+                status = Status.COMPLETED,
+                errorMessage = null,
+                errorCause = null,
+                duplicateFiles = listOf(
+                    PasteDetailUiState.DuplicateFileItem(
+                        key = "1",
+                        fileName = "photo.jpg",
+                        sourcePath = "/sdcard/DCIM/photo.jpg",
+                        sourceSize = 1024L * 512,
+                        sourceSizeText = "512 KB",
+                        destinationPath = "/sdcard/Photos/photo.jpg",
+                        destinationSize = 1024L * 256,
+                        destinationSizeText = "256 KB",
+                        sourceThumbnail = null,
+                        destinationThumbnail = null,
+                        resolution = PasteDetailUiState.Resolution.OVERWRITE_WITH_SOURCE,
+                        onKeepDestination = {},
+                        onOverwriteWithSource = {},
+                    ),
                 ),
+                files = listOf(
+                    OperationFileRow(
+                        key = "1",
+                        fileName = "photo.jpg",
+                        sourcePath = "/sdcard/DCIM/photo.jpg",
+                        destinationPath = "/sdcard/Photos/photo.jpg",
+                        status = OperationFileStatus.COMPLETED,
+                        errorMessage = null,
+                    ),
+                    OperationFileRow(
+                        key = "2",
+                        fileName = "video.mp4",
+                        sourcePath = "/sdcard/DCIM/video.mp4",
+                        destinationPath = "/sdcard/Photos/video.mp4",
+                        status = OperationFileStatus.FAILED,
+                        errorMessage = "ネットワークエラー",
+                    ),
+                ),
+                fileFilter = previewPasteFileFilter,
+                bottomBarVisible = true,
+                retryButtonVisible = true,
+                applyButtonVisible = true,
+                applyButtonEnabled = true,
+                progress = null,
+                fileCountText = null,
+                sizeProgressText = null,
+                currentFileName = null,
+                currentFileProgress = null,
+                controlRowVisible = false,
+                pauseButtonVisible = false,
+                pausePendingIndicatorVisible = false,
+                resumeButtonVisible = false,
+                cancelButtonVisible = false,
+                callbacks = previewPasteCallbacks,
             ),
-            files = listOf(
-                OperationFileRow(
-                    key = "1",
-                    fileName = "photo.jpg",
-                    sourcePath = "/sdcard/DCIM/photo.jpg",
-                    destinationPath = "/sdcard/Photos/photo.jpg",
-                    status = OperationFileStatus.COMPLETED,
-                    errorMessage = null,
-                ),
-                OperationFileRow(
-                    key = "2",
-                    fileName = "video.mp4",
-                    sourcePath = "/sdcard/DCIM/video.mp4",
-                    destinationPath = "/sdcard/Photos/video.mp4",
-                    status = OperationFileStatus.FAILED,
-                    errorMessage = "ネットワークエラー",
-                ),
-            ),
-            fileFilter = previewPasteFileFilter,
-            bottomBarVisible = true,
-            retryButtonVisible = true,
-            applyButtonVisible = true,
-            applyButtonEnabled = true,
-            progress = null,
-            fileCountText = null,
-            sizeProgressText = null,
-            currentFileName = null,
-            currentFileProgress = null,
-            controlRowVisible = false,
-            pauseButtonVisible = false,
-            pausePendingIndicatorVisible = false,
-            resumeButtonVisible = false,
-            cancelButtonVisible = false,
-            callbacks = previewPasteCallbacks,
-        ),
-    )
+        )
+    }
 }
 
 @Composable
@@ -788,7 +797,7 @@ private fun previewThumbnail(id: String) = FileImageSource.Thumbnail(
 @Preview(showBackground = true)
 @Composable
 private fun PreviewDuplicateFileCardBothPreviewable() {
-    MaterialTheme {
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
         DuplicateFileCard(
             item = previewDuplicateFileItem(
                 sourceThumbnail = previewThumbnail("source"),
@@ -801,7 +810,7 @@ private fun PreviewDuplicateFileCardBothPreviewable() {
 @Preview(showBackground = true)
 @Composable
 private fun PreviewDuplicateFileCardSourceOnlyPreviewable() {
-    MaterialTheme {
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
         DuplicateFileCard(
             item = previewDuplicateFileItem(
                 sourceThumbnail = previewThumbnail("source"),
@@ -814,7 +823,7 @@ private fun PreviewDuplicateFileCardSourceOnlyPreviewable() {
 @Preview(showBackground = true)
 @Composable
 private fun PreviewDuplicateFileCardNotPreviewable() {
-    MaterialTheme {
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
         DuplicateFileCard(
             item = previewDuplicateFileItem(
                 sourceThumbnail = null,
@@ -827,7 +836,7 @@ private fun PreviewDuplicateFileCardNotPreviewable() {
 @Preview(showBackground = true, widthDp = 1280, heightDp = 800)
 @Composable
 private fun PreviewDuplicateFileCardTablet() {
-    MaterialTheme {
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
         DuplicateFileCard(
             item = previewDuplicateFileItem(
                 sourceThumbnail = previewThumbnail("source"),

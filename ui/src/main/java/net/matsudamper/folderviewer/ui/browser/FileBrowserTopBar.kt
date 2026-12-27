@@ -29,6 +29,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import net.matsudamper.folderviewer.ui.R
+import net.matsudamper.folderviewer.ui.theme.FolderViewerTheme
 import net.matsudamper.folderviewer.ui.theme.MyTopAppBarDefaults
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -365,54 +366,60 @@ internal fun FileBrowserSelectionFloatingToolbar(
 @Composable
 @Preview
 private fun FileBrowserTopBarPreview() {
-    FileBrowserTopBar(
-        title = "フォルダ名",
-        isFavorite = true,
-        visibleFavoriteButton = true,
-        onBack = {},
-        sortConfig = FileBrowserUiState.FileSortConfig(
-            key = FileBrowserUiState.FileSortKey.Name,
-            isAscending = true,
-        ),
-        onSortConfigChange = {},
-        displayConfig = UiDisplayConfig(
-            displayMode = UiDisplayConfig.DisplayMode.List,
-            displaySize = UiDisplayConfig.DisplaySize.Medium,
-        ),
-        onDisplayConfigChange = {},
-        onFavoriteClick = {},
-        visibleOpenFolderWithExternalAppButton = true,
-        onOpenFolderWithExternalAppClick = {},
-    )
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
+        FileBrowserTopBar(
+            title = "フォルダ名",
+            isFavorite = true,
+            visibleFavoriteButton = true,
+            onBack = {},
+            sortConfig = FileBrowserUiState.FileSortConfig(
+                key = FileBrowserUiState.FileSortKey.Name,
+                isAscending = true,
+            ),
+            onSortConfigChange = {},
+            displayConfig = UiDisplayConfig(
+                displayMode = UiDisplayConfig.DisplayMode.List,
+                displaySize = UiDisplayConfig.DisplaySize.Medium,
+            ),
+            onDisplayConfigChange = {},
+            onFavoriteClick = {},
+            visibleOpenFolderWithExternalAppButton = true,
+            onOpenFolderWithExternalAppClick = {},
+        )
+    }
 }
 
 @Composable
 @Preview
 private fun SelectionTopBarPreview() {
-    FileBrowserSelectionTopBar(
-        selectedCount = 3,
-        onCancelSelection = {},
-        onSelectAllClick = {},
-    )
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
+        FileBrowserSelectionTopBar(
+            selectedCount = 3,
+            onCancelSelection = {},
+            onSelectAllClick = {},
+        )
+    }
 }
 
 @Composable
 @Preview
 private fun SelectionFloatingToolbarPreview() {
-    FileBrowserSelectionFloatingToolbar(
-        visibleOpenMenu = true,
-        visibleRenameMenu = true,
-        visibleCompressMenu = true,
-        visibleExtractMenu = true,
-        onCopyClick = {},
-        onCutClick = {},
-        onDeleteClick = {},
-        onShareClick = {},
-        onOpenClick = {},
-        onRenameClick = {},
-        onCompressClick = {},
-        onExtractClick = {},
-    )
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
+        FileBrowserSelectionFloatingToolbar(
+            visibleOpenMenu = true,
+            visibleRenameMenu = true,
+            visibleCompressMenu = true,
+            visibleExtractMenu = true,
+            onCopyClick = {},
+            onCutClick = {},
+            onDeleteClick = {},
+            onShareClick = {},
+            onOpenClick = {},
+            onRenameClick = {},
+            onCompressClick = {},
+            onExtractClick = {},
+        )
+    }
 }
 
 @Composable

@@ -18,6 +18,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import net.matsudamper.folderviewer.ui.R
+import net.matsudamper.folderviewer.ui.theme.FolderViewerTheme
 
 @Composable
 internal fun FileBrowserRenameDialog(
@@ -77,33 +78,37 @@ internal fun FileBrowserRenameDialog(
 @Composable
 @Preview
 private fun FileBrowserRenameDialogPreview() {
-    FileBrowserRenameDialog(
-        uiState = FileBrowserUiState.RenameDialog(
-            input = "sample.txt",
-            inputEnabled = true,
-            confirmButtonEnabled = false,
-            closeEnabled = true,
-            visibleRenamingProgress = false,
-        ),
-        onInputChange = {},
-        onDismissRequest = {},
-        onConfirm = {},
-    )
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
+        FileBrowserRenameDialog(
+            uiState = FileBrowserUiState.RenameDialog(
+                input = "sample.txt",
+                inputEnabled = true,
+                confirmButtonEnabled = false,
+                closeEnabled = true,
+                visibleRenamingProgress = false,
+            ),
+            onInputChange = {},
+            onDismissRequest = {},
+            onConfirm = {},
+        )
+    }
 }
 
 @Composable
 @Preview
 private fun FileBrowserRenameDialogRenamingPreview() {
-    FileBrowserRenameDialog(
-        uiState = FileBrowserUiState.RenameDialog(
-            input = "renamed.txt",
-            inputEnabled = false,
-            confirmButtonEnabled = false,
-            closeEnabled = false,
-            visibleRenamingProgress = true,
-        ),
-        onInputChange = {},
-        onDismissRequest = {},
-        onConfirm = {},
-    )
+    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
+        FileBrowserRenameDialog(
+            uiState = FileBrowserUiState.RenameDialog(
+                input = "renamed.txt",
+                inputEnabled = false,
+                confirmButtonEnabled = false,
+                closeEnabled = false,
+                visibleRenamingProgress = true,
+            ),
+            onInputChange = {},
+            onDismissRequest = {},
+            onConfirm = {},
+        )
+    }
 }
