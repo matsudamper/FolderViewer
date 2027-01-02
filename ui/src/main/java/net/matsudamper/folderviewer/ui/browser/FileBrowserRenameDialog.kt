@@ -1,6 +1,7 @@
 package net.matsudamper.folderviewer.ui.browser
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.AlertDialog
@@ -78,37 +79,41 @@ internal fun FileBrowserRenameDialog(
 @Composable
 @Preview
 private fun FileBrowserRenameDialogPreview() {
-    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
-        FileBrowserRenameDialog(
-            uiState = FileBrowserUiState.RenameDialog(
-                input = "sample.txt",
-                inputEnabled = true,
-                confirmButtonEnabled = false,
-                closeEnabled = true,
-                visibleRenamingProgress = false,
-            ),
-            onInputChange = {},
-            onDismissRequest = {},
-            onConfirm = {},
-        )
+    Box(modifier = Modifier.fillMaxSize()) {
+        FolderViewerTheme(dynamicColor = false, darkTheme = false) {
+            FileBrowserRenameDialog(
+                uiState = FileBrowserUiState.RenameDialog(
+                    input = "sample.txt",
+                    inputEnabled = true,
+                    confirmButtonEnabled = false,
+                    closeEnabled = true,
+                    visibleRenamingProgress = false,
+                ),
+                onInputChange = {},
+                onDismissRequest = {},
+                onConfirm = {},
+            )
+        }
     }
 }
 
 @Composable
 @Preview
 private fun FileBrowserRenameDialogRenamingPreview() {
-    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
-        FileBrowserRenameDialog(
-            uiState = FileBrowserUiState.RenameDialog(
-                input = "renamed.txt",
-                inputEnabled = false,
-                confirmButtonEnabled = false,
-                closeEnabled = false,
-                visibleRenamingProgress = true,
-            ),
-            onInputChange = {},
-            onDismissRequest = {},
-            onConfirm = {},
-        )
+    Box(modifier = Modifier.fillMaxSize()) {
+        FolderViewerTheme(dynamicColor = false, darkTheme = false) {
+            FileBrowserRenameDialog(
+                uiState = FileBrowserUiState.RenameDialog(
+                    input = "renamed.txt",
+                    inputEnabled = false,
+                    confirmButtonEnabled = false,
+                    closeEnabled = false,
+                    visibleRenamingProgress = true,
+                ),
+                onInputChange = {},
+                onDismissRequest = {},
+                onConfirm = {},
+            )
+        }
     }
 }
