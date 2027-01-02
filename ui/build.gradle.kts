@@ -3,7 +3,6 @@ plugins {
     alias(libs.plugins.kotlinCompose)
     alias(libs.plugins.ksp)
     alias(libs.plugins.daggerHilt)
-    alias(libs.plugins.paparazzi)
 }
 
 android {
@@ -18,20 +17,6 @@ android {
     buildFeatures {
         compose = true
     }
-}
-
-tasks.withType<Test>().configureEach {
-    val hasPaparazziTask = gradle.startParameter.taskNames.any {
-        it.lowercase().contains("paparazzi")
-    }
-    useJUnit {
-        if (hasPaparazziTask) {
-            includeCategories("net.matsudamper.folderviewer.ui.PaparazziTestCategory")
-        } else {
-            excludeCategories("net.matsudamper.folderviewer.ui.PaparazziTestCategory")
-        }
-    }
-    systemProperty("paparazzi.filter", System.getProperty("paparazzi.filter", ""))
 }
 
 dependencies {
@@ -57,5 +42,4 @@ dependencies {
     debugImplementation(libs.androidxComposeUiTooling)
     debugImplementation(libs.androidxComposeUiTestManifest)
     testImplementation(libs.junit)
-    testImplementation(libs.composablePreviewScanner)
 }

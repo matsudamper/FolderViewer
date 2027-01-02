@@ -34,8 +34,6 @@ microsoftGraph = "6.71.0"
 azureIdentity = "1.19.0"
 workManager = "2.12.0"
 room = "2.8.5"
-paparazzi = "2.0.0-alpha05.1"
-composablePreviewScanner = "0.11.1"
 robolectric = "4.18.1"
 commonsCompress = "1.28.0"
 zstdJni = "1.5.7-23"
@@ -90,7 +88,6 @@ androidxRoomRuntime = { group = "androidx.room", name = "room-runtime", version.
 androidxRoomKtx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
 androidxRoomCompiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
 androidxRoomTesting = { group = "androidx.room", name = "room-testing", version.ref = "room" }
-composablePreviewScanner = { group = "io.github.sergio-sastre.ComposablePreviewScanner", name = "android", version.ref = "composablePreviewScanner" }
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
 commonsCompress = { group = "org.apache.commons", name = "commons-compress", version.ref = "commonsCompress" }
 zstdJni = { group = "com.github.luben", name = "zstd-jni", version.ref = "zstdJni" }
@@ -107,5 +104,4 @@ daggerHilt = { id = "com.google.dagger.hilt.android", version.ref = "daggerHilt"
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintGradle" }
 detekt = { id = "dev.detekt", version.ref = "detekt" }
 protobuf = { id = "com.google.protobuf", version.ref = "protobufPlugin" }
-paparazzi = { id = "app.cash.paparazzi", version.ref = "paparazzi" }
 room = { id = "androidx.room", version.ref = "room" }

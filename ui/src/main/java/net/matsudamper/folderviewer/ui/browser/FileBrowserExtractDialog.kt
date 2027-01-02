@@ -1,8 +1,10 @@
 package net.matsudamper.folderviewer.ui.browser
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.toggleable
@@ -217,132 +219,146 @@ private fun previewUiState(
 @Preview
 @Composable
 private fun FileBrowserExtractDialogZipPreview() {
-    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
-        FileBrowserExtractDialog(
-            uiState = previewUiState(
-                defaultName = "archive",
-                mode = ExtractDialogMode.ZipFolder,
-                extracting = false,
-                complete = false,
-                statusMessage = null,
-                statusMessageLinkText = null,
-                progress = null,
-                progressText = null,
-            ),
-        )
+    Box(modifier = Modifier.fillMaxSize()) {
+        FolderViewerTheme(dynamicColor = false, darkTheme = false) {
+            FileBrowserExtractDialog(
+                uiState = previewUiState(
+                    defaultName = "archive",
+                    mode = ExtractDialogMode.ZipFolder,
+                    extracting = false,
+                    complete = false,
+                    statusMessage = null,
+                    statusMessageLinkText = null,
+                    progress = null,
+                    progressText = null,
+                ),
+            )
+        }
     }
 }
 
 @Preview
 @Composable
 private fun FileBrowserExtractDialogZstPreview() {
-    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
-        FileBrowserExtractDialog(
-            uiState = previewUiState(
-                defaultName = "archive.tar",
-                mode = ExtractDialogMode.ZstFile,
-                extracting = false,
-                complete = false,
-                statusMessage = null,
-                statusMessageLinkText = null,
-                progress = null,
-                progressText = null,
-            ),
-        )
+    Box(modifier = Modifier.fillMaxSize()) {
+        FolderViewerTheme(dynamicColor = false, darkTheme = false) {
+            FileBrowserExtractDialog(
+                uiState = previewUiState(
+                    defaultName = "archive.tar",
+                    mode = ExtractDialogMode.ZstFile,
+                    extracting = false,
+                    complete = false,
+                    statusMessage = null,
+                    statusMessageLinkText = null,
+                    progress = null,
+                    progressText = null,
+                ),
+            )
+        }
     }
 }
 
 @Preview
 @Composable
 private fun FileBrowserExtractDialogXzPreview() {
-    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
-        FileBrowserExtractDialog(
-            uiState = previewUiState(
-                defaultName = "archive.tar",
-                mode = ExtractDialogMode.XzFile,
-                extracting = false,
-                complete = false,
-                statusMessage = null,
-                statusMessageLinkText = null,
-                progress = null,
-                progressText = null,
-            ),
-        )
+    Box(modifier = Modifier.fillMaxSize()) {
+        FolderViewerTheme(dynamicColor = false, darkTheme = false) {
+            FileBrowserExtractDialog(
+                uiState = previewUiState(
+                    defaultName = "archive.tar",
+                    mode = ExtractDialogMode.XzFile,
+                    extracting = false,
+                    complete = false,
+                    statusMessage = null,
+                    statusMessageLinkText = null,
+                    progress = null,
+                    progressText = null,
+                ),
+            )
+        }
     }
 }
 
 @Preview
 @Composable
 private fun FileBrowserExtractDialogExtractingFileCountPreview() {
-    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
-        FileBrowserExtractDialog(
-            uiState = previewUiState(
-                defaultName = "archive",
-                mode = ExtractDialogMode.ZipFolder,
-                extracting = true,
-                complete = false,
-                statusMessage = null,
-                statusMessageLinkText = null,
-                progress = 0.35f,
-                progressText = "35/100 ファイル",
-            ),
-        )
+    Box(modifier = Modifier.fillMaxSize()) {
+        FolderViewerTheme(dynamicColor = false, darkTheme = false) {
+            FileBrowserExtractDialog(
+                uiState = previewUiState(
+                    defaultName = "archive",
+                    mode = ExtractDialogMode.ZipFolder,
+                    extracting = true,
+                    complete = false,
+                    statusMessage = null,
+                    statusMessageLinkText = null,
+                    progress = 0.35f,
+                    progressText = "35/100 ファイル",
+                ),
+            )
+        }
     }
 }
 
 @Preview
 @Composable
 private fun FileBrowserExtractDialogExtractingBytesPreview() {
-    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
-        FileBrowserExtractDialog(
-            uiState = previewUiState(
-                defaultName = "archive.tar.xz",
-                mode = ExtractDialogMode.XzFile,
-                extracting = true,
-                complete = false,
-                statusMessage = null,
-                statusMessageLinkText = null,
-                progress = 0.6f,
-                progressText = "12.0 MB/20.0 MB",
-            ),
-        )
+    Box(modifier = Modifier.fillMaxSize()) {
+        FolderViewerTheme(dynamicColor = false, darkTheme = false) {
+            FileBrowserExtractDialog(
+                uiState = previewUiState(
+                    defaultName = "archive.tar.xz",
+                    mode = ExtractDialogMode.XzFile,
+                    extracting = true,
+                    complete = false,
+                    statusMessage = null,
+                    statusMessageLinkText = null,
+                    progress = 0.6f,
+                    progressText = "12.0 MB/20.0 MB",
+                ),
+            )
+        }
     }
 }
 
 @Preview
 @Composable
 private fun FileBrowserExtractDialogFailedPreview() {
-    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
-        FileBrowserExtractDialog(
-            uiState = previewUiState(
-                defaultName = "archive",
-                mode = ExtractDialogMode.ZipFolder,
-                extracting = false,
-                complete = false,
-                statusMessage = "同じ名前のフォルダが既に存在します: archive",
-                statusMessageLinkText = "archive",
-                progress = null,
-                progressText = null,
-            ),
-        )
+    Box(modifier = Modifier.fillMaxSize()) {
+        FolderViewerTheme(dynamicColor = false, darkTheme = false) {
+            FileBrowserExtractDialog(
+                uiState = previewUiState(
+                    defaultName = "archive",
+                    mode = ExtractDialogMode.ZipFolder,
+                    extracting = false,
+                    complete = false,
+                    statusMessage = "同じ名前のフォルダが既に存在します: archive",
+                    statusMessageLinkText = "archive",
+                    progress = null,
+                    progressText = null,
+                ),
+            )
+        }
     }
 }
 
 @Preview
 @Composable
 private fun FileBrowserExtractDialogCompletePreview() {
-    FolderViewerTheme(dynamicColor = false, darkTheme = false) {
-        FileBrowserExtractDialog(
-            uiState = previewUiState(
-                defaultName = "archive",
-                mode = ExtractDialogMode.ZipFolder,
-                extracting = false,
-                complete = true,
-                statusMessage = "archiveに展開しました",
-                statusMessageLinkText = null,
-                progress = null,
-                progressText = null,
-            ),
-        )
+    Box(modifier = Modifier.fillMaxSize()) {
+        FolderViewerTheme(dynamicColor = false, darkTheme = false) {
+            FileBrowserExtractDialog(
+                uiState = previewUiState(
+                    defaultName = "archive",
+                    mode = ExtractDialogMode.ZipFolder,
+                    extracting = false,
+                    complete = true,
+                    statusMessage = "archiveに展開しました",
+                    statusMessageLinkText = null,
+                    progress = null,
+                    progressText = null,
+                ),
+            )
+        }
     }
 }
